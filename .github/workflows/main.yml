@@ -27,15 +27,20 @@ jobs:
           sed -i 's|\(android:name="[^"]*MainActivity"\)|\1\n            android:screenOrientation="sensorLandscape"|' android/app/src/main/AndroidManifest.xml
           sed -i 's|<item name="windowActionBar">false</item>|&\n        <item name="android:windowFullscreen">true</item>|' android/app/src/main/res/values/styles.xml
           npx cap sync android
+      - name: Logo
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do for n in ic_launcher ic_launcher_round ic_launcher_foreground; do cp icon.png android/app/src/main/res/mipmap-$d/$n.png; done; done
       - name: Build debug APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-      - name: APK adını düzenle
+      - name: APK adini duzenle
         run: cp android/app/build/outputs/apk/debug/app-debug.apk col-harbi.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: Çöl Harbi v${{ github.run_number }}
+          name: Col Harbi v${{ github.run_number }}
           files: col-harbi.apk
+
