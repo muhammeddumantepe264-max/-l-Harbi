@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -30,7 +32,10 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: APK adını düzenle
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk col-harbi.apk
+      - uses: softprops/action-gh-release@v2
         with:
-          name: col-harbi-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v${{ github.run_number }}
+          name: Çöl Harbi v${{ github.run_number }}
+          files: col-harbi.apk
