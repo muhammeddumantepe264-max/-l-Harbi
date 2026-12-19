@@ -24,12 +24,13 @@ canvas{display:block}
 .m h1{margin:0;font-size:52px;letter-spacing:5px}.m p{margin:0;opacity:.85}.m button{padding:12px 44px;font:800 22px "Arial Narrow",Impact,sans-serif;background:#ff7a1a;color:#2a1b14;border:0}
 .hide{display:none}
 body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(transparent 55%,#000a)}.h,.stick,.b,.m{z-index:2}
+.t{position:fixed;left:calc(14px + env(safe-area-inset-left));padding:5px 10px;font:800 13px "Arial Narrow",Impact,sans-serif;background:#0006;color:#f3e6d0;border:1px solid #f3e6d055;z-index:2}#cm{top:calc(42px + env(safe-area-inset-top))}#qb{top:calc(74px + env(safe-area-inset-top))}
 </style></head><body>
 <div id="hp" class="h"><i></i></div><div id="wave" class="h">DALGA 1</div><div id="score" class="h">0</div>
 <div id="ammo" class="h"><small id="wn">PİSTOL</small><span id="am">12/12</span></div>
 <div id="bn" class="h"></div><div id="dmg" class="h"></div>
 <div class="stick" id="L"><i></i></div><div class="stick" id="R"><i></i></div>
-<button class="b" id="sw">⇄</button><button class="b" id="rl">R</button>
-<div class="m" id="menu"><h1>ÇÖL HARBİ</h1><p>Sol çubuk: yürü · Sağ çubuk: nişan al ve ateş et</p><button id="go">BAŞLA</button></div>
+<button class="t" id="cm">KAMERA: YAKIN</button><button class="t" id="qb">KALİTE: ORTA</button><button class="b" id="sw">⇄</button><button class="b" id="rl">R</button>
+<div class="m" id="menu"><img src="./icon.png" width="96" height="96"><h1>ÇÖL HARBİ</h1><p>Sol çubuk: yürü · Sağ çubuk: nişan al ve ateş et</p><button id="go">BAŞLA</button></div>
 <div class="m hide" id="over"><h1>OYUN BİTTİ</h1><p id="res"></p><button id="again">TEKRAR</button></div>
 <script type="module" src="/src/main.js"></script></body></html>
